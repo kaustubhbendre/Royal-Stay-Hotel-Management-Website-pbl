@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Royal Stay — Luxury boutique hotel online booking and management system with real-time availability, double-booking prevention, guest accounts, invoices, and an admin panel.">
+  <title>Royal Stay — Online Hotel Booking &amp; Management System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090c14' stroke='%23d4a24c' stroke-width='3'/%3E%3Cpath d='M16 42l4-18 12 9 12-9 4 18H16z' fill='%23d4a24c'/%3E%3Crect x='16' y='45' width='32' height='4' rx='2' fill='%23e8bf70'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" data-nav="home">
+        <span class="brand-crest" aria-hidden="true">♛</span>
+        <span class="brand-text">
+          <strong class="serif">Royal Stay</strong>
+          <small>Hotel &amp; Suites</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <button class="nav-btn active" data-nav="home">Home</button>
+        <button class="nav-btn" data-nav="rooms">Rooms</button>
+        <button class="nav-btn" data-nav="about">About</button>
+        <button class="nav-btn" data-nav="contact">Contact</button>
+        <button class="nav-btn hidden" id="nav-bookings" data-nav="bookings">My Bookings</button>
+        <button class="nav-btn hidden" id="nav-admin" data-nav="admin">Admin Panel</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="btn-open-auth">Sign In</button>
+        <div class="user-pill hidden" id="user-pill">
+          <span id="user-name">Guest</span>
+          <button class="link-btn gold tiny" id="btn-logout" title="Sign Out">Sign out</button>
+        </div>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── HOME VIEW ─────────────────────────────────────────────────────── -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-bg" style="background-image: url('assets/hero-lobby.jpg');"></div>
+        <div class="hero-scrim"></div>
+        <div class="container hero-content">
+          <span class="eyebrow">Mumbai · Boutique Luxury</span>
+          <h1 class="serif">Timeless comfort,<br>effortless booking.</h1>
+          <p>Discover curated rooms and suites with instant real-time availability, automatic double-booking prevention, digital invoices, and warm hospitality.</p>
+          <div class="btn-row">
+            <button class="btn btn-gold" data-nav="rooms">Explore Rooms</button>
+            <button class="btn btn-outline" data-nav="about">Our Story</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Availability Checker -->
+      <div class="container">
+        <form class="search-bar" id="quick-search-form">
+          <label class="field">
+            <span>Check-In Date</span>
+            <input type="date" id="qs-checkin" required>
+          </label>
+          <label class="field">
+            <span>Check-Out Date</span>
+            <input type="date" id="qs-checkout" required>
+          </label>
+          <label class="field">
+            <span>Guests</span>
+            <select id="qs-guests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-gold">Check Availability</button>
+        </form>
+      </div>
+
+      <!-- Signature Highlights -->
+      <div class="container section">
+        <div class="grid-4">
+          <div class="stat-card"><strong>6+</strong><span>Curated Rooms &amp; Suites</span></div>
+          <div class="stat-card"><strong>0</strong><span>Double-Booking Conflicts</span></div>
+          <div class="stat-card"><strong>24/7</strong><span>Concierge &amp; Support</span></div>
+          <div class="stat-card"><strong>4.9 ★</strong><span>Guest Satisfaction</span></div>
+        </div>
+      </div>
+
+      <!-- Featured Rooms -->
+      <div class="container section" style="padding-top: 0;">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Featured Stays</span>
+            <h2 class="serif">Handpicked Rooms &amp; Suites</h2>
+          </div>
+          <button class="btn btn-outline btn-sm" data-nav="rooms">View All Rooms →</button>
+        </div>
+        <div class="grid-3" id="home-featured-rooms"></div>
+      </div>
+
+      <!-- Amenities -->
+      <div class="container section" style="padding-top: 0;">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Hospitality</span>
+            <h2 class="serif">Designed Around Your Stay</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="amenity-icon">🔒</div>
+            <h3>Conflict-Free Booking</h3>
+            <p class="muted small mt-12">Automated date-overlap checks protect every reservation so rooms are never double-booked.</p>
+          </div>
+          <div class="card">
+            <div class="amenity-icon">🧾</div>
+            <h3>Instant GST Invoices</h3>
+            <p class="muted small mt-12">Transparent night-by-night pricing with automatic 12% GST calculation and printable booking receipts.</p>
+          </div>
+          <div class="card">
+            <div class="amenity-icon">⚡</div>
+            <h3>Full Admin Management</h3>
+            <p class="muted small mt-12">Hotel staff can add, update, or remove rooms, track check-ins, and review guest inquiries in real time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ROOMS VIEW ────────────────────────────────────────────────────── -->
+    <section id="view-rooms" class="view">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Accommodations</span>
+            <h2 class="serif">Rooms &amp; Suites</h2>
+            <p class="muted small" id="rooms-result-label">Showing all rooms available for booking.</p>
+          </div>
+        </div>
+
+        <form class="filter-strip" id="rooms-filter-form">
+          <label class="field">
+            <span>Search Room</span>
+            <input type="search" id="rf-search" placeholder="Search by name, bed, or amenity...">
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="rf-category">
+              <option value="All">All Categories</option>
+              <option value="Standard">Standard</option>
+              <option value="Deluxe">Deluxe</option>
+              <option value="Executive">Executive</option>
+              <option value="Family">Family</option>
+              <option value="Suite">Suite</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Max Price / Night</span>
+            <select id="rf-price">
+              <option value="99999">Any Price</option>
+              <option value="5000">Up to ₹5,000</option>
+              <option value="8500">Up to ₹8,500</option>
+              <option value="13000">Up to ₹13,000</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Guests</span>
+            <select id="rf-guests">
+              <option value="1">1+</option>
+              <option value="2" selected>2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm" id="rf-reset">Reset</button>
+        </form>
+
+        <div class="card hidden" id="active-date-banner" style="margin-bottom: 20px; border-color: var(--gold);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <span id="active-date-text" class="small"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-date-filter">Clear Dates</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="rooms-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT VIEW ────────────────────────────────────────────────────── -->
+    <section id="view-about" class="view">
+      <div class="container section">
+        <div class="grid-2" style="align-items: center;">
+          <div>
+            <span class="eyebrow">About Royal Stay</span>
+            <h2 class="serif" style="font-size:2.1rem; margin-bottom:14px;">Built to modernize boutique hotel operations.</h2>
+            <p class="muted">Many small and mid-sized hotels still rely on paper registers and phone calls, leading to double bookings, misplaced guest records, and slow check-ins.</p>
+            <p class="muted mt-12"><strong>Royal Stay</strong> replaces manual workflows with a clean online booking portal, real-time room availability checks, customer accounts with printable receipts, and an easy-to-use admin dashboard.</p>
+            <div class="btn-row mt-20">
+              <button class="btn btn-gold" data-nav="rooms">Browse Rooms</button>
+              <button class="btn btn-outline" data-nav="contact">Contact Us</button>
+            </div>
+          </div>
+          <div class="room-media" style="border-radius:16px; border:1px solid var(--border);">
+            <img src="assets/room-executive.jpg" alt="Royal Stay Executive Suite">
+          </div>
+        </div>
+
+        <div class="grid-3 mt-32">
+          <div class="card">
+            <h3 class="gold">For Guests</h3>
+            <p class="muted small mt-12">Compare rooms clearly, verify real-time dates, book in seconds, and access or cancel reservations anytime.</p>
+          </div>
+          <div class="card">
+            <h3 class="gold">For Hotel Staff</h3>
+            <p class="muted small mt-12">Manage room pricing, photos, maintenance status, guest check-ins, and inquiries from one dashboard.</p>
+          </div>
+          <div class="card">
+            <h3 class="gold">Database Architecture</h3>
+            <p class="muted small mt-12">Includes a normalized MySQL 8+ schema (<span class="mono">database/schema.sql</span>) with foreign keys and overlap indexing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT VIEW ──────────────────────────────────────────────────── -->
+    <section id="view-contact" class="view">
+      <div class="container section">
+        <div class="grid-2">
+          <div>
+            <span class="eyebrow">Get In Touch</span>
+            <h2 class="serif" style="font-size:2rem; margin-bottom:12px;">We're here to help plan your stay.</h2>
+            <p class="muted">Have a question about corporate bookings, group discounts, or special requests? Send us a message and our team will review it right inside the Admin Panel.</p>
+            <div class="card mt-20">
+              <p class="small"><strong>📍 Address:</strong> Marine Drive Boulevard, Mumbai, Maharashtra 400001</p>
+              <p class="small mt-12"><strong>📞 Reception:</strong> +91 98924 91687 (24×7 Front Desk)</p>
+              <p class="small mt-12"><strong>✉️ Email:</strong> kaustubhbendre0@gmail.com</p>
+              <p class="small mt-12"><strong>🕒 Check-In / Out:</strong> 2:00 PM / 11:00 AM IST</p>
+            </div>
+          </div>
+
+          <form class="card" id="contact-form">
+            <h3 class="serif" style="margin-bottom:14px;">Send an Inquiry</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span>Full Name</span>
+                <input id="cf-name" required placeholder="Your name">
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input id="cf-email" type="email" required placeholder="you@example.com">
+              </label>
+              <label class="field full">
+                <span>Subject</span>
+                <input id="cf-subject" required placeholder="e.g. Weekend stay / Corporate booking">
+              </label>
+              <label class="field full">
+                <span>Message</span>
+                <textarea id="cf-message" rows="4" required placeholder="Tell us how we can help..."></textarea>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-gold btn-full mt-12">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MY BOOKINGS VIEW ──────────────────────────────────────────────── -->
+    <section id="view-bookings" class="view">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Guest Portal</span>
+            <h2 class="serif">My Reservations</h2>
+            <p class="muted small">View your upcoming stays, print invoices, or cancel eligible bookings.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" data-nav="rooms">+ New Booking</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Room</th>
+                  <th>Check-In → Out</th>
+                  <th>Total (incl. GST)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="my-bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ADMIN PANEL VIEW ──────────────────────────────────────────────── -->
+    <section id="view-admin" class="view">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Staff Console</span>
+            <h2 class="serif">Admin Management Dashboard</h2>
+            <p class="muted small">Manage rooms, reservations, occupancy, revenue, and guest inquiries.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost btn-sm" id="btn-export-csv">Export Bookings CSV</button>
+            <button class="btn btn-ghost btn-sm" id="btn-reset-demo">Reset Demo Data</button>
+            <button class="btn btn-gold btn-sm" id="btn-add-room">+ Add Room</button>
+          </div>
+        </div>
+
+        <div class="grid-4" id="admin-kpis" style="margin-bottom:24px;"></div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-admin-tab="rooms">Rooms</button>
+          <button class="tab-btn" data-admin-tab="bookings">Bookings</button>
+          <button class="tab-btn" data-admin-tab="inquiries">Inquiries</button>
+        </div>
+
+        <div class="card" id="admin-tab-rooms">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Room #</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price / Night</th>
+                  <th>Max Guests</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-rooms-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card hidden" id="admin-tab-bookings">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Guest</th>
+                  <th>Room</th>
+                  <th>Dates</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card hidden" id="admin-tab-inquiries">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Guest</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inquiries-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong class="serif" style="font-size:1.15rem;">♛ Royal Stay</strong>
+          <p class="muted small mt-12">Online Hotel Booking &amp; Management System created by Kaustubh Bendre (B.Sc. IT, University of Mumbai).</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <button class="link-btn" data-nav="home">Home</button>
+          <button class="link-btn" data-nav="rooms">Rooms &amp; Suites</button>
+          <button class="link-btn" data-nav="about">About Us</button>
+          <button class="link-btn" data-nav="contact">Contact</button>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <a href="https://github.com/kaustubhbendre/Royal-Stay-Hotel-Management-Website-pbl" target="_blank">GitHub Repository</a>
+          <a href="https://kaustubhbendre.github.io/devdeck-portfolio/" target="_blank">Developer Portfolio</a>
+          <a href="mailto:kaustubhbendre0@gmail.com">kaustubhbendre0@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Royal Stay Hotel Management System · MIT License</span>
+        <span>Demo persistence runs locally in your browser + includes MySQL <span class="mono">database/schema.sql</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── BOOKING MODAL ─────────────────────────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="modal-booking">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-booking">×</button>
+      <span class="eyebrow">Reserve Your Stay</span>
+      <h3 class="serif" id="bk-room-title">Book Room</h3>
+      <p class="muted small" id="bk-room-meta"></p>
+
+      <form id="booking-form" class="mt-12">
+        <input type="hidden" id="bk-room-id">
+        <div class="form-grid">
+          <label class="field">
+            <span>Check-In</span>
+            <input type="date" id="bk-checkin" required>
+          </label>
+          <label class="field">
+            <span>Check-Out</span>
+            <input type="date" id="bk-checkout" required>
+          </label>
+          <label class="field">
+            <span>Guests</span>
+            <select id="bk-guests"></select>
+          </label>
+          <label class="field">
+            <span>Payment Method (Simulated)</span>
+            <select id="bk-payment">
+              <option value="UPI">UPI</option>
+              <option value="Card">Credit / Debit Card</option>
+              <option value="NetBanking">Net Banking</option>
+              <option value="PayAtHotel">Pay at Hotel</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Guest Full Name</span>
+            <input id="bk-name" required placeholder="Full name">
+          </label>
+          <label class="field">
+            <span>Phone Number</span>
+            <input id="bk-phone" required placeholder="+91 98XXXXXXXX">
+          </label>
+          <label class="field full">
+            <span>Email Address</span>
+            <input id="bk-email" type="email" required placeholder="you@example.com">
+          </label>
+          <label class="field full">
+            <span>Special Request (Optional)</span>
+            <input id="bk-request" maxlength="300" placeholder="Early check-in, extra pillow, airport pickup...">
+          </label>
+        </div>
+
+        <div class="summary-box mt-12" id="bk-summary">
+          <div class="summary-row"><span>Room rate</span><span id="bk-sum-rate">—</span></div>
+          <div class="summary-row"><span>GST (12%)</span><span id="bk-sum-tax">—</span></div>
+          <div class="summary-row summary-total"><span>Total Payable</span><span id="bk-sum-total">—</span></div>
+        </div>
+        <p class="form-error hidden" id="bk-error"></p>
+        <button type="submit" class="btn btn-gold btn-full mt-12">Confirm Reservation</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── AUTH MODAL ────────────────────────────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="modal-auth">
+    <div class="modal" style="max-width:440px;">
+      <button class="modal-close" data-close="modal-auth">×</button>
+      <div class="tabs" style="width:100%;">
+        <button class="tab-btn active" style="flex:1;" id="auth-tab-login">Sign In</button>
+        <button class="tab-btn" style="flex:1;" id="auth-tab-register">Create Account</button>
+      </div>
+      <form id="auth-form">
+        <label class="field hidden" id="auth-name-wrap">
+          <span>Full Name</span>
+          <input id="auth-name" placeholder="Your full name">
+        </label>
+        <label class="field mt-12">
+          <span>Email</span>
+          <input id="auth-email" type="email" required placeholder="email@royalstay.com">
+        </label>
+        <label class="field mt-12">
+          <span>Password</span>
+          <input id="auth-password" type="password" required minlength="6" placeholder="Password">
+        </label>
+        <p class="form-error hidden" id="auth-error"></p>
+        <button type="submit" class="btn btn-gold btn-full mt-12" id="auth-submit-btn">Sign In</button>
+      </form>
+
+      <div class="demo-box">
+        <strong class="gold">Quick Demo Accounts:</strong>
+        <div class="btn-row mt-12">
+          <button type="button" class="btn btn-ghost btn-sm" id="fill-guest">Demo Guest</button>
+          <button type="button" class="btn btn-outline btn-sm" id="fill-admin">Demo Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ROOM EDITOR MODAL (ADMIN) ─────────────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="modal-room-editor">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-room-editor">×</button>
+      <span class="eyebrow">Room Inventory</span>
+      <h3 class="serif" id="re-title">Add New Room</h3>
+      <form id="room-editor-form" class="mt-12">
+        <input type="hidden" id="re-id">
+        <div class="form-grid">
+          <label class="field"><span>Room Number</span><input id="re-number" required placeholder="e.g. 205"></label>
+          <label class="field"><span>Category</span>
+            <select id="re-category">
+              <option value="Standard">Standard</option>
+              <option value="Deluxe">Deluxe</option>
+              <option value="Executive">Executive</option>
+              <option value="Family">Family</option>
+              <option value="Suite">Suite</option>
+            </select>
+          </label>
+          <label class="field full"><span>Room Name</span><input id="re-name" required placeholder="e.g. Royal Ocean View Suite"></label>
+          <label class="field"><span>Price / Night (₹)</span><input id="re-price" type="number" min="500" required></label>
+          <label class="field"><span>Max Guests</span><input id="re-guests" type="number" min="1" max="10" required value="2"></label>
+          <label class="field"><span>Bed Type</span><input id="re-bed" required value="1 King Bed"></label>
+          <label class="field"><span>Status</span>
+            <select id="re-status">
+              <option value="Available">Available</option>
+              <option value="Maintenance">Maintenance</option>
+            </select>
+          </label>
+          <label class="field"><span>Floor</span><input id="re-floor" required value="Floor 2"></label>
+          <label class="field"><span>Area (sq. ft.)</span><input id="re-area" type="number" min="150" value="420"></label>
+          <label class="field full"><span>Photo Preset</span>
+            <select id="re-image">
+              <option value="assets/room-deluxe.jpg">Deluxe King Interior</option>
+              <option value="assets/room-executive.jpg">Executive Skyline Suite</option>
+              <option value="assets/room-family.jpg">Grand Family Twin Suite</option>
+            </select>
+          </label>
+          <label class="field full"><span>Amenities (comma separated)</span><input id="re-amenities" placeholder="Free Wi-Fi, Breakfast, Smart TV"></label>
+          <label class="field full"><span>Description</span><textarea id="re-desc" rows="2" required></textarea></label>
+        </div>
+        <button type="submit" class="btn btn-gold btn-full mt-12">Save Room</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── INVOICE RECEIPT MODAL ─────────────────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="modal-invoice">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-invoice">×</button>
+      <div id="invoice-print-area" class="invoice-box"></div>
+      <div class="btn-row mt-12" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" data-close="modal-invoice">Close</button>
+        <button class="btn btn-gold btn-sm" id="btn-print-invoice">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
