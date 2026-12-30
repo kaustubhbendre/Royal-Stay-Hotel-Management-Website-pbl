@@ -173,13 +173,25 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 .user-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   padding: 6px 12px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 999px;
   font-size: 0.82rem;
 }
+.user-pill .link-btn {
+  background: transparent;
+  border: none;
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.user-pill .link-btn:hover { color: var(--text); }
 .mobile-toggle { display: none; background: transparent; border: 1px solid var(--border-subtle); color: var(--text); padding: 7px 10px; border-radius: 8px; cursor: pointer; }
 
 /* ── Views ───────────────────────────────────────────────────────────────── */
